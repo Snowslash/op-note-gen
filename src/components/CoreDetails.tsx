@@ -1,5 +1,6 @@
 import { cloneElement, isValidElement, type ReactNode } from "react";
 import type { FieldValidationError, ProcedureInput, TeamMember } from "../domain";
+import { isOrthopaedic, isVascular } from "../domain";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
@@ -23,7 +24,8 @@ export function CoreDetails({
   onRemoveTeamMember,
   onTeamMemberChange,
 }: CoreDetailsProps) {
-  const isOrthopaedic = "caseClassification" in values;
+  const vascular = isVascular(values);
+  const hasClassification = vascular || isOrthopaedic(values);
 
   return (
     <section aria-labelledby="core-details-heading" className="space-y-5">
@@ -32,8 +34,8 @@ export function CoreDetails({
         <p className="mt-1 text-sm text-muted-foreground">Core identifiers and required clinical context.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={isOrthopaedic ? "Operation date and time" : "Date/time"}><Input type="datetime-local" value={values.operationDateTime} onChange={(event) => onValueChange("operationDateTime", event.target.value)} /></Field>
-        {isOrthopaedic && (
+        <Field label={hasClassification ? "Operation date and time" : "Date/time"}><Input type="datetime-local" value={values.operationDateTime} onChange={(event) => onValueChange("operationDateTime", event.target.value)} /></Field>
+        {hasClassification && (
           <>
             <Field label="Case classification">
               <select className="h-9 w-full rounded-sm border border-input bg-card px-3 text-sm" value={values.caseClassification} onChange={(event) => onValueChange("caseClassification", event.target.value)}>
@@ -60,9 +62,11 @@ export function CoreDetails({
         <Field label="Assistant"><Input value={values.assistant} onChange={(event) => onValueChange("assistant", event.target.value)} /></Field>
         <Field label="Supervising consultant"><Input value={values.supervisingConsultant} onChange={(event) => onValueChange("supervisingConsultant", event.target.value)} /></Field>
         <Field label="Anaesthetic">
-          <select aria-label="Anaesthetic" className="h-9 w-full rounded-sm border border-input bg-card px-3 text-sm" value={values.anaesthetic} onChange={(event) => onValueChange("anaesthetic", event.target.value)}>
-            {ANAESTHETIC_OPTIONS.map((option) => <option key={option} value={option}>{option || "Select anaesthetic"}</option>)}
-          </select>
+          {vascular ? <Input value={values.anaesthetic} onChange={(event) => onValueChange("anaesthetic", event.target.value)} /> : (
+            <select aria-label="Anaesthetic" className="h-9 w-full rounded-sm border border-input bg-card px-3 text-sm" value={values.anaesthetic} onChange={(event) => onValueChange("anaesthetic", event.target.value)}>
+              {ANAESTHETIC_OPTIONS.map((option) => <option key={option} value={option}>{option || "Select anaesthetic"}</option>)}
+            </select>
+          )}
         </Field>
         <Field label="Anaesthetist"><Input value={values.anaesthetist} onChange={(event) => onValueChange("anaesthetist", event.target.value)} /></Field>
       </div>
@@ -74,7 +78,7 @@ export function CoreDetails({
         <div className="mt-3 space-y-3">
           {values.additionalTeamMembers.map((member, index) => (
             <div className="grid gap-3 border-t border-border pt-3 sm:grid-cols-[10rem_1fr_auto]" key={member.id}>
-              <Field id={`team-member-role-${index}`} label="Team member role"><select aria-label="Team member role" className="h-9 w-full rounded-sm border border-input bg-card px-3 text-sm" value={member.role} onChange={(event) => onTeamMemberChange(index, { role: event.target.value })}><option value="Surgeon">Surgeon</option><option value="Assistant">Assistant</option></select></Field>
+              <Field id={`team-member-role-${index}`} label="Team member role"><select aria-label="Team member role" className="h-9 w-full rounded-sm border border-input bg-card px-3 text-sm" value={member.role} onChange={(event) => onTeamMemberChange(index, { role: event.target.value })}>{vascular && <option value="">Select role</option>}<option value="Surgeon">Surgeon</option><option value="Assistant">Assistant</option></select></Field>
               <Field id={`team-member-name-${index}`} label="Team member name"><Input aria-label="Team member name" value={member.name} onChange={(event) => onTeamMemberChange(index, { name: event.target.value })} /></Field>
               <Button className="self-end" onClick={() => onRemoveTeamMember(index)} size="sm" type="button" variant="outline">Remove</Button>
             </div>
@@ -82,7 +86,7 @@ export function CoreDetails({
         </div>
       </section>
       <div className="grid gap-4">
-        {isOrthopaedic && <Field label="Operative diagnosis"><Textarea value={values.operativeDiagnosis} onChange={(event) => onValueChange("operativeDiagnosis", event.target.value)} /></Field>}
+        {hasClassification && <Field label="Operative diagnosis"><Textarea value={values.operativeDiagnosis} onChange={(event) => onValueChange("operativeDiagnosis", event.target.value)} /></Field>}
         <Field label="Indication"><Textarea aria-invalid={Boolean(errors.indication)} aria-describedby={errors.indication ? "indication-error" : undefined} value={values.indication} onChange={(event) => onValueChange("indication", event.target.value)} /></Field>
         {errors.indication && <p id="indication-error" className="text-sm text-destructive">{errors.indication}</p>}
         <Field label="Findings"><Textarea aria-invalid={Boolean(errors.findings)} aria-describedby={errors.findings ? "findings-error" : undefined} value={values.findings} onChange={(event) => onValueChange("findings", event.target.value)} /></Field>

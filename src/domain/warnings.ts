@@ -1,5 +1,7 @@
 import { hasText } from "./formatters.ts";
 import { getProcedureSpecificWarnings } from "./procedures/index.ts";
+import { vascularWarnings } from "./procedures/vascular/warnings.ts";
+import { isOrthopaedic, isVascular } from "./registry.ts";
 import type { CommonProcedureInput, ImplantRecord, OrthopaedicProcedureInput, ProcedureInput } from "./types.ts";
 
 function generalSurgeryCommonWarnings(values: CommonProcedureInput): string[] {
@@ -98,7 +100,8 @@ function orthopaedicWarnings(values: OrthopaedicProcedureInput): string[] {
 }
 
 export function getAdvisoryWarnings(values: ProcedureInput): string[] {
-  if ("side" in values) {
+  if (isVascular(values)) return vascularWarnings(values);
+  if (isOrthopaedic(values)) {
     return [...orthopaedicWarnings(values), ...getProcedureSpecificWarnings(values)];
   }
 

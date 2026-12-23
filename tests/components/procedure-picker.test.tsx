@@ -15,6 +15,7 @@ afterEach(cleanup);
 it.each(procedures)("names $label from its title and describes its category", (procedure) => {
   render(<Picker />);
   if (procedure.specialty === "general-surgery") fireEvent.click(screen.getByRole("button", { name: "General surgery" }));
+  if (procedure.specialty === "vascular-surgery") fireEvent.click(screen.getByRole("button", { name: "Vascular surgery" }));
   const button = screen.getByRole("button", { name: procedure.label });
   expect(button).toHaveAccessibleDescription(procedure.category);
   expect(button).not.toHaveAttribute("aria-label");
@@ -28,6 +29,22 @@ it.each(procedures)("names $label from its title and describes its category", (p
   expect(button).toHaveAttribute("aria-pressed", "false");
   fireEvent.click(button);
   expect(button).toHaveAttribute("aria-pressed", "true");
+});
+
+it("finds all vascular procedures and distinguishes ray from transmetatarsal without selecting a level", () => {
+  render(<Picker />);
+  const search = screen.getByRole("searchbox", { name: "Search procedures" });
+  for (const query of ["vascular", "vascular surgery"]) {
+    fireEvent.change(search, { target: { value: query } });
+    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(7);
+  }
+  fireEvent.change(search, { target: { value: "metatarsal" } });
+  expect(screen.getAllByRole("button", { pressed: false }).map((el) => el.getAttribute("aria-pressed"))).toEqual(["false", "false"]);
+  for (const label of ["Toe or ray amputation", "Transmetatarsal amputation"]) expect(screen.getByRole("button", { name: label })).toBeVisible();
+  for (const [query, label] of [["BKA", "Below-knee amputation"], ["knee disarticulation", "Through-knee amputation"], ["AKA", "Above-knee amputation"], ["CEA", "Carotid endarterectomy"], ["CFEA", "Common femoral endarterectomy"]]) {
+    fireEvent.change(search, { target: { value: query } });
+    expect(screen.getByRole("button", { name: label })).toBeVisible();
+  }
 });
 
 it("keeps IDs unique across picker mounts and stable through search and selection", () => {

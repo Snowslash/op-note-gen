@@ -6,9 +6,10 @@ import { Button } from "./ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
 import { Input } from "./ui/input";
 
-const SPECIALTY_ORDER: readonly SurgicalSpecialty[] = ["trauma-orthopaedics", "general-surgery"];
+const SPECIALTY_ORDER: readonly SurgicalSpecialty[] = ["trauma-orthopaedics", "general-surgery", "vascular-surgery"];
 const SPECIALTY_LABELS: Record<SurgicalSpecialty, string> = {
   "general-surgery": "General surgery",
+  "vascular-surgery": "Vascular surgery",
   "trauma-orthopaedics": "Trauma and orthopaedics",
 };
 

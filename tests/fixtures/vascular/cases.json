@@ -1,0 +1,331 @@
+[
+  {
+    "input": {
+      "procedureId": "toe-ray-amputation",
+      "side": "Left",
+      "operationDateTime": "2026-10-12T09:30",
+      "indication": "Non-healing wounds of digits 2 and 3",
+      "findings": "Exposed bone at the base of the third toe",
+      "sites": [
+        {
+          "id": "s1",
+          "digit": "2nd",
+          "kind": "toe",
+          "level": "through proximal phalanx"
+        },
+        {
+          "id": "s2",
+          "digit": "3rd",
+          "kind": "ray",
+          "level": "distal third of metatarsal"
+        }
+      ],
+      "incisionFlaps": "Separate incisions around the second and third toes",
+      "digitalResection": "Third metatarsal divided with a saw",
+      "specimensOrSamples": "Third metatarsal bone to microbiology",
+      "complications": "none",
+      "drainStatus": "no",
+      "woundState": "Left open",
+      "openWoundDetails": "Saline gauze packing",
+      "offloading": "Heel weight-bearing in offloading shoe",
+      "furtherSurgery": "Vascular team to review wound tomorrow"
+    },
+    "full": "Procedure: Toe or ray amputation\nSide: Left\nSite 1: 2nd toe — through proximal phalanx\nSite 2: 3rd ray — distal third of metatarsal\n\nOperation date and time: 12/10/2026, 09:30\nIndication: Non-healing wounds of digits 2 and 3\nFindings: Exposed bone at the base of the third toe\n\nOperation:\nIncision / flap design: Separate incisions around the second and third toes\nDisarticulation / bone work: Third metatarsal divided with a saw\n\nSpecimens / samples sent: Third metatarsal bone to microbiology\nComplications: none\nDrain placed: no\nWound at completion: Left open\nOpen wound management: Saline gauze packing\n\nPost-operative plan:\nWeight-bearing / offloading: Heel weight-bearing in offloading shoe\nFurther surgery / wound review plan: Vascular team to review wound tomorrow",
+    "postOp": "Procedure: Toe or ray amputation\nSide: Left\nSite 1: 2nd toe — through proximal phalanx\nSite 2: 3rd ray — distal third of metatarsal\n\nWeight-bearing / offloading: Heel weight-bearing in offloading shoe\nFurther surgery / wound review plan: Vascular team to review wound tomorrow",
+    "handover": "Procedure: Toe or ray amputation\nSide: Left\nSite 1: 2nd toe — through proximal phalanx\nSite 2: 3rd ray — distal third of metatarsal\n\nFindings: Exposed bone at the base of the third toe\nComplications: none\nDrain placed: no\nWound at completion: Left open\nOpen wound management: Saline gauze packing\n\nWeight-bearing / offloading: Heel weight-bearing in offloading shoe\nFurther surgery / wound review plan: Vascular team to review wound tomorrow",
+    "warnings": []
+  },
+  {
+    "input": {
+      "procedureId": "toe-ray-amputation",
+      "side": "Right",
+      "indication": "Ulcer",
+      "findings": "First toe ulcer",
+      "sites": [
+        {
+          "id": "hallux",
+          "digit": "1st",
+          "kind": "toe",
+          "level": "MTP joint"
+        }
+      ],
+      "digitalResection": "Hallux disarticulation",
+      "marginSamples": "Separate proximal sample",
+      "woundState": "Closed",
+      "closureDetails": "Interrupted sutures"
+    },
+    "full": "Procedure: Toe or ray amputation\nSide: Right\nSite 1: 1st toe — MTP joint\n\nIndication: Ulcer\nFindings: First toe ulcer\n\nOperation:\nDisarticulation / bone work: Hallux disarticulation\n\nSeparately labelled margin samples sent: Separate proximal sample\nWound at completion: Closed\nWound closure technique: Interrupted sutures",
+    "postOp": "Procedure: Toe or ray amputation\nSide: Right\nSite 1: 1st toe — MTP joint\n\nPost-operative plan: no plan details entered.",
+    "handover": "Procedure: Toe or ray amputation\nSide: Right\nSite 1: 1st toe — MTP joint\n\nFindings: First toe ulcer\nWound at completion: Closed",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "No postoperative instructions entered."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "transmetatarsal-amputation",
+      "side": "Right",
+      "indication": "Tissue loss",
+      "findings": "Dry forefoot necrosis",
+      "metatarsalCuts": "First and fifth shortened",
+      "forefootCoverage": "Plantar flap",
+      "tissueAssessment": "Patchy bleeding",
+      "dressing": "Gauze",
+      "footChecks": "Review flap in recovery",
+      "sampleReview": "Check samples on round"
+    },
+    "full": "Procedure: Transmetatarsal amputation\nSide: Right\n\nIndication: Tissue loss\nFindings: Dry forefoot necrosis\n\nOperation:\nMetatarsal division levels / contouring: First and fifth shortened\nSoft tissue coverage: Plantar flap\nTissue viability / perfusion at completion: Patchy bleeding\n\nDressing applied: Gauze\n\nPost-operative plan:\nFoot / wound observations: Review flap in recovery\nSample review / antibiotic treatment plan: Check samples on round",
+    "postOp": "Procedure: Transmetatarsal amputation\nSide: Right\n\nFoot / wound observations: Review flap in recovery\nSample review / antibiotic treatment plan: Check samples on round",
+    "handover": "Procedure: Transmetatarsal amputation\nSide: Right\n\nFindings: Dry forefoot necrosis\nTissue viability / perfusion at completion: Patchy bleeding\nDressing applied: Gauze\n\nFoot / wound observations: Review flap in recovery\nSample review / antibiotic treatment plan: Check samples on round",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "transmetatarsal-amputation",
+      "side": "Left",
+      "indication": "Infection",
+      "findings": "Lateral cavity",
+      "forefootDebridement": "Non-viable skin excised",
+      "woundState": "Partially closed",
+      "closureDetails": "Medial sutures",
+      "openWoundDetails": "Lateral packing",
+      "woundCare": "Review packing tomorrow"
+    },
+    "full": "Procedure: Transmetatarsal amputation\nSide: Left\n\nIndication: Infection\nFindings: Lateral cavity\n\nOperation:\nDebridement / residual tissue findings: Non-viable skin excised\n\nWound at completion: Partially closed\nWound closure technique: Medial sutures\nOpen wound management: Lateral packing\n\nPost-operative plan:\nWound / dressing care: Review packing tomorrow",
+    "postOp": "Procedure: Transmetatarsal amputation\nSide: Left\n\nWound / dressing care: Review packing tomorrow",
+    "handover": "Procedure: Transmetatarsal amputation\nSide: Left\n\nFindings: Lateral cavity\nWound at completion: Partially closed\nOpen wound management: Lateral packing\n\nWound / dressing care: Review packing tomorrow",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "below-knee-amputation",
+      "side": "Left",
+      "indication": "Tissue loss",
+      "findings": "Calf oedema",
+      "tourniquetUsed": "yes",
+      "tourniquetSite": "Thigh",
+      "tourniquetPressure": "250 mmHg",
+      "tourniquetDuration": "18 min",
+      "tibialDivision": "12 cm below tuberosity",
+      "fibularDivision": "2 cm proximal to tibial cut",
+      "stumpChecks": "Inspect dressing",
+      "rehabilitation": "Physio review"
+    },
+    "full": "Procedure: Below-knee amputation\nSide: Left\n\nIndication: Tissue loss\nFindings: Calf oedema\n\nOperation:\nTourniquet used: yes\nTourniquet site: Thigh\nTourniquet pressure: 250 mmHg\nTourniquet duration: 18 min\nTibial division / shaping: 12 cm below tuberosity\nFibular division / shaping: 2 cm proximal to tibial cut\n\nPost-operative plan:\nStump observations: Inspect dressing\nPositioning / mobilisation / rehabilitation: Physio review",
+    "postOp": "Procedure: Below-knee amputation\nSide: Left\n\nStump observations: Inspect dressing\nPositioning / mobilisation / rehabilitation: Physio review",
+    "handover": "Procedure: Below-knee amputation\nSide: Left\n\nFindings: Calf oedema\n\nStump observations: Inspect dressing\nPositioning / mobilisation / rehabilitation: Physio review",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "below-knee-amputation",
+      "side": "Right",
+      "indication": "Infection",
+      "findings": "Oedema",
+      "tourniquetUsed": "no",
+      "tourniquetSite": "STALE",
+      "woundState": "Left open",
+      "openWoundDetails": "Packed"
+    },
+    "full": "Procedure: Below-knee amputation\nSide: Right\n\nIndication: Infection\nFindings: Oedema\n\nOperation:\nTourniquet used: no\n\nWound at completion: Left open\nOpen wound management: Packed",
+    "postOp": "Procedure: Below-knee amputation\nSide: Right\n\nPost-operative plan: no plan details entered.",
+    "handover": "Procedure: Below-knee amputation\nSide: Right\n\nFindings: Oedema\nWound at completion: Left open\nOpen wound management: Packed",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "No postoperative instructions entered."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "through-knee-amputation",
+      "side": "Right",
+      "indication": "Ischaemia",
+      "findings": "Skin loss",
+      "kneeDisarticulation": "Through joint",
+      "condylesPatella": "Patella retained",
+      "drainStatus": "yes",
+      "drainDetails": "Suction, lateral",
+      "drainPlan": "Record output"
+    },
+    "full": "Procedure: Through-knee amputation\nSide: Right\n\nIndication: Ischaemia\nFindings: Skin loss\n\nOperation:\nDisarticulation details: Through joint\nFemoral condyles / patella management: Patella retained\n\nDrain placed: yes\nDrain type / location: Suction, lateral\n\nPost-operative plan:\nDrain plan: Record output",
+    "postOp": "Procedure: Through-knee amputation\nSide: Right\n\nDrain plan: Record output",
+    "handover": "Procedure: Through-knee amputation\nSide: Right\n\nFindings: Skin loss\nDrain placed: yes\nDrain type / location: Suction, lateral\n\nDrain plan: Record output",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "through-knee-amputation",
+      "side": "Left",
+      "indication": "Sepsis",
+      "findings": "Tissue loss"
+    },
+    "full": "Procedure: Through-knee amputation\nSide: Left\n\nIndication: Sepsis\nFindings: Tissue loss",
+    "postOp": "Procedure: Through-knee amputation\nSide: Left\n\nPost-operative plan: no plan details entered.",
+    "handover": "Procedure: Through-knee amputation\nSide: Left\n\nFindings: Tissue loss",
+    "warnings": [
+      "Operation date and time not entered.",
+      "No operative details entered beyond the procedure and site.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded.",
+      "No postoperative instructions entered."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "above-knee-amputation",
+      "side": "Left",
+      "indication": "Ischaemia",
+      "findings": "Thigh oedema",
+      "femoralDivision": "Midshaft",
+      "nerveManagement": "Sciatic nerve divided",
+      "muscleManagement": "Adductor myodesis",
+      "complications": "nil",
+      "analgesia": "Pain team review"
+    },
+    "full": "Procedure: Above-knee amputation\nSide: Left\n\nIndication: Ischaemia\nFindings: Thigh oedema\n\nOperation:\nFemoral division / shaping: Midshaft\nNerve management: Sciatic nerve divided\nMuscle stabilisation / coverage: Adductor myodesis\n\nComplications: nil\n\nPost-operative plan:\nAnalgesia plan: Pain team review",
+    "postOp": "Procedure: Above-knee amputation\nSide: Left\n\nAnalgesia plan: Pain team review",
+    "handover": "Procedure: Above-knee amputation\nSide: Left\n\nFindings: Thigh oedema\nComplications: nil\n\nAnalgesia plan: Pain team review",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Wound state at completion not recorded."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "above-knee-amputation",
+      "side": "Right",
+      "indication": "Infection",
+      "findings": "Oedema",
+      "vesselControl": "Double ligatures",
+      "tissueDetails": "Right leg",
+      "bloodLoss": "150 mL",
+      "destination": "Recovery"
+    },
+    "full": "Procedure: Above-knee amputation\nSide: Right\n\nIndication: Infection\nFindings: Oedema\n\nOperation:\nVessel control: Double ligatures\n\nTissue removed, added or altered: Right leg\nEstimated blood loss: 150 mL\n\nPost-operative plan:\nPostoperative destination: Recovery",
+    "postOp": "Procedure: Above-knee amputation\nSide: Right\n\nPostoperative destination: Recovery",
+    "handover": "Procedure: Above-knee amputation\nSide: Right\n\nFindings: Oedema\n\nPostoperative destination: Recovery",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "carotid-endarterectomy",
+      "side": "Left",
+      "indication": "Stenosis",
+      "findings": "Calcified plaque",
+      "cerebralMonitoring": "Awake testing",
+      "shuntUsed": "yes",
+      "shuntDetails": "Temporary shunt",
+      "carotidTechnique": "Conventional",
+      "patchUsed": "yes",
+      "patchMaterial": "Bovine pericardium",
+      "patchIdentifier": "SYN-LOT-1",
+      "completionAssessment": "Duplex: focal turbulence",
+      "bpPlan": "Review pressure on arrival",
+      "neckChecks": "Inspect wound",
+      "antithromboticPlan": "Review chart"
+    },
+    "full": "Procedure: Carotid endarterectomy\nSide: Left\n\nIndication: Stenosis\nFindings: Calcified plaque\n\nOperation:\nCerebral monitoring / observations: Awake testing\nCarotid shunt used: yes\nShunt details: Temporary shunt\nCarotid endarterectomy technique: Conventional\nPatch used: yes\nPatch material / source: Bovine pericardium\nPatch product / lot / serial / reference: SYN-LOT-1\nCompletion assessment / result: Duplex: focal turbulence\n\nPost-operative plan:\nBlood pressure plan: Review pressure on arrival\nNeck / airway observations: Inspect wound\nAntiplatelet / anticoagulation plan: Review chart",
+    "postOp": "Procedure: Carotid endarterectomy\nSide: Left\n\nBlood pressure plan: Review pressure on arrival\nNeck / airway observations: Inspect wound\nAntiplatelet / anticoagulation plan: Review chart",
+    "handover": "Procedure: Carotid endarterectomy\nSide: Left\n\nFindings: Calcified plaque\nCompletion assessment / result: Duplex: focal turbulence\n\nBlood pressure plan: Review pressure on arrival\nNeck / airway observations: Inspect wound\nAntiplatelet / anticoagulation plan: Review chart",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "carotid-endarterectomy",
+      "side": "Right",
+      "indication": "Stenosis",
+      "findings": "Focal plaque at the internal carotid origin",
+      "shuntUsed": "no",
+      "shuntDetails": "STALE",
+      "carotidTechnique": "Eversion",
+      "patchUsed": "no",
+      "patchMaterial": "STALE",
+      "patchIdentifier": "STALE",
+      "neurology": "Moving all four limbs; speech not assessed",
+      "neuroChecks": "Repeat assessment on arrival in recovery"
+    },
+    "full": "Procedure: Carotid endarterectomy\nSide: Right\n\nIndication: Stenosis\nFindings: Focal plaque at the internal carotid origin\n\nOperation:\nCarotid shunt used: no\nCarotid endarterectomy technique: Eversion\nPatch used: no\nNeurological status at completion: Moving all four limbs; speech not assessed\n\nPost-operative plan:\nNeurological observations: Repeat assessment on arrival in recovery",
+    "postOp": "Procedure: Carotid endarterectomy\nSide: Right\n\nNeurological observations: Repeat assessment on arrival in recovery",
+    "handover": "Procedure: Carotid endarterectomy\nSide: Right\n\nFindings: Focal plaque at the internal carotid origin\nNeurological status at completion: Moving all four limbs; speech not assessed\n\nNeurological observations: Repeat assessment on arrival in recovery",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "common-femoral-endarterectomy",
+      "side": "Left",
+      "indication": "Claudication",
+      "findings": "Bifurcation plaque",
+      "profundaExtension": "yes",
+      "profundaExtent": "Origin",
+      "sfaExtension": "yes",
+      "sfaExtent": "Proximal 2 cm",
+      "femoralArteriotomy": "Longitudinal",
+      "patchUsed": "yes",
+      "patchMaterial": "Vein",
+      "patchIdentifier": "not applicable",
+      "distalPerfusion": "PT monophasic",
+      "limbChecks": "Document pedal signals",
+      "groinChecks": "Inspect groin",
+      "mobilisation": "Therapy review"
+    },
+    "full": "Procedure: Common femoral endarterectomy\nSide: Left\nEndarterectomy extended into profunda femoris: yes\nProfunda extent: Origin\nEndarterectomy extended into superficial femoral artery: yes\nSuperficial femoral extent: Proximal 2 cm\n\nIndication: Claudication\nFindings: Bifurcation plaque\n\nOperation:\nArteriotomy / extent: Longitudinal\nPatch used: yes\nPatch material / source: Vein\nPatch product / lot / serial / reference: not applicable\nDistal pulses / Doppler signals at completion: PT monophasic\n\nPost-operative plan:\nLimb perfusion observations: Document pedal signals\nGroin observations: Inspect groin\nMobilisation plan: Therapy review",
+    "postOp": "Procedure: Common femoral endarterectomy\nSide: Left\nEndarterectomy extended into profunda femoris: yes\nEndarterectomy extended into superficial femoral artery: yes\n\nLimb perfusion observations: Document pedal signals\nGroin observations: Inspect groin\nMobilisation plan: Therapy review",
+    "handover": "Procedure: Common femoral endarterectomy\nSide: Left\nEndarterectomy extended into profunda femoris: yes\nProfunda extent: Origin\nEndarterectomy extended into superficial femoral artery: yes\nSuperficial femoral extent: Proximal 2 cm\n\nFindings: Bifurcation plaque\nDistal pulses / Doppler signals at completion: PT monophasic\n\nLimb perfusion observations: Document pedal signals\nGroin observations: Inspect groin\nMobilisation plan: Therapy review",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded."
+    ]
+  },
+  {
+    "input": {
+      "procedureId": "common-femoral-endarterectomy",
+      "side": "Right",
+      "indication": "Rest pain",
+      "findings": "CFA stenosis",
+      "profundaExtension": "yes",
+      "profundaExtent": "To first branch",
+      "sfaExtent": "STALE",
+      "branchReconstruction": "Profundaplasty",
+      "followUp": "Vascular clinic"
+    },
+    "full": "Procedure: Common femoral endarterectomy\nSide: Right\nEndarterectomy extended into profunda femoris: yes\nProfunda extent: To first branch\n\nIndication: Rest pain\nFindings: CFA stenosis\n\nOperation:\nBranch reconstruction / profundaplasty details: Profundaplasty\n\nPost-operative plan:\nFollow-up: Vascular clinic",
+    "postOp": "Procedure: Common femoral endarterectomy\nSide: Right\nEndarterectomy extended into profunda femoris: yes\n\nFollow-up: Vascular clinic",
+    "handover": "Procedure: Common femoral endarterectomy\nSide: Right\nEndarterectomy extended into profunda femoris: yes\nProfunda extent: To first branch\n\nFindings: CFA stenosis\n\nFollow-up: Vascular clinic",
+    "warnings": [
+      "Operation date and time not entered.",
+      "Complications not recorded. Enter the finding or explicitly state none if accurate.",
+      "Wound state at completion not recorded."
+    ]
+  }
+]

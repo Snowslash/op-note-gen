@@ -1,4 +1,8 @@
+import { fieldValue, vascularFields, vascularFieldVisible } from "../domain/procedures/vascular/index.ts";
+import { PROCEDURE_DEFINITIONS } from "../domain/registry.ts";
+import { populatedSite } from "../domain/procedures/vascular/sites.ts";
 import type {
+  AmputationSite,
   AnkleOrifInput,
   AppendicectomyInput,
   CephalomedullaryNailInput,
@@ -20,6 +24,8 @@ import type {
   ProcedureInput,
   SharedProcedureInput,
   TeamMember,
+  VascularProcedureId,
+  VascularProcedureInput,
 } from "../domain";
 
 export interface SelectOrCustomControl {
@@ -50,11 +56,17 @@ export interface NoteState {
 export type AnswerEdit =
   | { kind: "input"; update: (previous: ProcedureInput | null) => ProcedureInput | null }
   | { kind: "output-mode"; mode: OutputMode }
+  | { kind: "vascular-side"; input: VascularProcedureInput }
   | { kind: "procedure"; input: ProcedureInput };
 
 export function applyAnswerEdit(state: NoteState, edit: AnswerEdit): NoteState {
-  if (edit.kind === "procedure") {
-    return { values: edit.input, outputMode: "full", draft: createDraftState(), feedback: "" };
+  if (edit.kind === "procedure" || edit.kind === "vascular-side") {
+    return {
+      values: edit.input,
+      outputMode: edit.kind === "procedure" ? "full" : state.outputMode,
+      draft: createDraftState(),
+      feedback: "",
+    };
   }
 
   const message = edit.kind === "output-mode"
@@ -144,10 +156,52 @@ function createOrthopaedicCommonInput(): OrthopaedicCommonInput {
   };
 }
 
+export function createSite(): AmputationSite {
+  return { id: createStableRowId("site"), digit: "", kind: "", level: "" };
+}
+
+function blankVascularDetails(id: VascularProcedureId) {
+  return {
+    ...Object.fromEntries(vascularFields(id).map(({ field }) => [field, ""])),
+    ...(id === "toe-ray-amputation" ? { sites: [createSite()] } : {}),
+  };
+}
+
+export function hasVascularDetails(values: VascularProcedureInput) {
+  return (values.procedureId === "toe-ray-amputation" && values.sites.some(populatedSite))
+    || vascularFields(values.procedureId).some(({ field }) => fieldValue(values, field).trim());
+}
+
+export function changeVascularSide(values: VascularProcedureInput, side: string): VascularProcedureInput {
+  return { ...values, side, ...blankVascularDetails(values.procedureId) };
+}
+
+export function updateVascularValue(values: VascularProcedureInput, field: string, value: string) {
+  const next = { ...values, [field]: value };
+  for (const child of vascularFields(values.procedureId)) {
+    // A stale hidden value in preloaded data must not reappear when first revealed.
+    if (!vascularFieldVisible(values, child) || !vascularFieldVisible(next, child)) {
+      Object.assign(next, { [child.field]: "" });
+    }
+  }
+  return next;
+}
+
 export function createProcedureInput(procedureId: ProcedureId): ProcedureInput {
   const common = createCommonInput();
 
   switch (procedureId) {
+    case "toe-ray-amputation":
+    case "transmetatarsal-amputation":
+    case "below-knee-amputation":
+    case "through-knee-amputation":
+    case "above-knee-amputation":
+    case "carotid-endarterectomy":
+    case "common-femoral-endarterectomy":
+      return {
+        ...createSharedInput(""), procedureId, side: "", caseClassification: "", operativeDiagnosis: "",
+        ...blankVascularDetails(procedureId),
+      } as VascularProcedureInput;
     case "lap-appendicectomy":
       return {
         ...common,
@@ -375,10 +429,10 @@ function createImplantId(): string {
   return createStableRowId("implant");
 }
 
-export function createTeamMember(): TeamMember {
+export function createTeamMember(role = "Assistant"): TeamMember {
   return {
     id: createTeamMemberId(),
-    role: "Assistant",
+    role,
     name: "",
   };
 }
@@ -402,7 +456,16 @@ export function ensureTeamMemberIds(input: PreloadedProcedureInput): ProcedureIn
     return id === member.id ? member as TeamMember : { ...member, id };
   });
 
-  if (!("implants" in input)) {
+  if (input.procedureId === "toe-ray-amputation") {
+    const seen = new Set<string>();
+    const sites = input.sites.map((site) => {
+      const id = site.id && !seen.has(site.id) ? site.id : createStableRowId("site");
+      seen.add(id);
+      return { ...site, id };
+    });
+    return { ...input, additionalTeamMembers, sites: sites.length ? sites : [createSite()] };
+  }
+  if (PROCEDURE_DEFINITIONS[input.procedureId].completionProfile !== "orthopaedics" || !("implants" in input)) {
     return { ...input, additionalTeamMembers } as ProcedureInput;
   }
 

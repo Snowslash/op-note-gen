@@ -47,8 +47,8 @@ describe("shared visual language contract", () => {
     expect(page + project).not.toContain("<Code");
     expect(project).toContain("anything that could identify a patient");
     expect(project).toContain("every draft carefully before it goes into a clinical record");
-    expect(project).toContain("Draft twelve procedures");
-    expect(project).toContain("Seven general surgery operations and five trauma and orthopaedics ones");
+    expect(project).toContain("Draft nineteen procedures");
+    expect(project).toContain("Seven in general surgery, five in trauma and orthopaedics, and seven in vascular surgery");
     expect(project).not.toContain("Seven common procedures");
     expect(project).toContain('alt: "Operation Note Generator as it opens: a list of procedures to choose from');
     expect(page + project).not.toContain("build-note");

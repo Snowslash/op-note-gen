@@ -1,4 +1,6 @@
 import { hasText } from "./formatters.ts";
+import { validateSites } from "./procedures/vascular/sites.ts";
+import { isOrthopaedic, isVascular } from "./registry.ts";
 import type {
   AnkleOrifInput,
   CephalomedullaryNailInput,
@@ -62,6 +64,10 @@ function orthopaedicHasFixationDetails(values: OrthopaedicProcedureInput): boole
 export function validateProcedureInput(values: ProcedureInput): ValidationResult {
   const errors: FieldValidationError[] = [];
 
+  if (isVascular(values) && values.side !== "Right" && values.side !== "Left") {
+    errors.push({ field: "side", message: "Side is required." });
+  }
+
   if (!hasText(values.indication)) {
     errors.push({ field: "indication", message: "Indication is required." });
   }
@@ -70,7 +76,9 @@ export function validateProcedureInput(values: ProcedureInput): ValidationResult
     errors.push({ field: "findings", message: "Findings are required." });
   }
 
-  if ("side" in values) {
+  if (values.procedureId === "toe-ray-amputation") errors.push(...validateSites(values.sites));
+
+  if (isOrthopaedic(values)) {
     if (!hasText(values.side)) {
       errors.push({ field: "side", message: "Side is required." });
     }

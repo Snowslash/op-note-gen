@@ -1,3 +1,5 @@
+import type { vascularDefinitions } from "./procedures/vascular/index.ts";
+
 export type ProcedureId =
   | "lap-appendicectomy"
   | "lap-cholecystectomy"
@@ -10,11 +12,12 @@ export type ProcedureId =
   | "hip-hemiarthroplasty"
   | "dynamic-hip-screw"
   | "cephalomedullary-nail"
-  | "distal-radius-orif";
+  | "distal-radius-orif"
+  | VascularProcedureId;
 
 export type OutputMode = "full" | "postOp" | "handover";
-export type SurgicalSpecialty = "general-surgery" | "trauma-orthopaedics";
-export type CompletionProfile = "general-surgery" | "orthopaedics";
+export type SurgicalSpecialty = "general-surgery" | "trauma-orthopaedics" | "vascular-surgery";
+export type CompletionProfile = "general-surgery" | "orthopaedics" | "vascular";
 
 export interface TeamMember {
   id: string;
@@ -269,6 +272,28 @@ export type OrthopaedicProcedureInput =
   | CephalomedullaryNailInput
   | DistalRadiusOrifInput;
 
+export interface AmputationSite {
+  id: string;
+  digit: string;
+  kind: string;
+  level: string;
+}
+
+export type VascularProcedureId = keyof typeof vascularDefinitions;
+type VascularFieldKey<Id extends VascularProcedureId> =
+  (typeof vascularDefinitions)[Id]["extent" | "operative" | "completion" | "plan"][number]["field"];
+
+// Each operation owns only the scalar fields in its ordered definition.
+export type VascularProcedureInput = {
+  [Id in VascularProcedureId]: SharedProcedureInput & {
+    procedureId: Id;
+    side: string;
+    caseClassification: string;
+    operativeDiagnosis: string;
+  } & Record<VascularFieldKey<Id>, string>
+    & (Id extends "toe-ray-amputation" ? { sites: AmputationSite[] } : unknown);
+}[VascularProcedureId];
+
 export type ProcedureInput =
   | AppendicectomyInput
   | LaparoscopicCholecystectomyInput
@@ -277,7 +302,8 @@ export type ProcedureInput =
   | OpenInguinalHerniaRepairInput
   | OpenUmbilicalHerniaRepairInput
   | EmergencyLaparotomyInput
-  | OrthopaedicProcedureInput;
+  | OrthopaedicProcedureInput
+  | VascularProcedureInput;
 
 export interface ProcedureDefinition {
   id: ProcedureId;
@@ -290,7 +316,9 @@ export interface ProcedureDefinition {
 }
 
 export interface FieldValidationError {
-  field: "indication" | "findings" | "side" | "implantsUsed";
+  field: "indication" | "findings" | "side" | "implantsUsed" | "sites";
+  siteIndex?: number;
+  siteField?: "digit" | "kind" | "level";
   message: string;
 }
 

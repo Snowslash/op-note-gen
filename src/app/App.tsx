@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   EstateBoundary,
   EstatePageTitle,
@@ -6,8 +6,8 @@ import {
   PublicEstateHeader,
   useEstateTheme,
 } from "@sangeev/estate-ui";
-import { generateNote, getAdvisoryWarnings, validateProcedureInput } from "../domain";
-import type { FieldValidationError, ImplantRecord, OutputMode, ProcedureId, ProcedureInput, TeamMember } from "../domain";
+import { generateNote, getAdvisoryWarnings, isOrthopaedic, isVascular, validateProcedureInput } from "../domain";
+import type { AmputationSite, FieldValidationError, ImplantRecord, OutputMode, ProcedureId, ProcedureInput, TeamMember } from "../domain";
 import { CompletionDetails } from "../components/CompletionDetails";
 import { CoreDetails } from "../components/CoreDetails";
 import { GeneratedNote } from "../components/GeneratedNote";
@@ -21,12 +21,15 @@ import { Button } from "../components/ui/button";
 import type { ClearTarget } from "./procedure-form-definitions";
 import {
   applyAnswerEdit,
+  changeVascularSide,
   createControlState,
   createDraftState,
   createImplantRecord,
   createProcedureInput,
   createTeamMember,
   ensureTeamMemberIds,
+  hasVascularDetails,
+  updateVascularValue,
   moveImplantRecord,
   OUTPUT_MODES,
   type PreloadedProcedureInput,
@@ -60,7 +63,14 @@ export default function App({ initialInput, initialOutputMode = "full", initialS
   }));
   const { values, outputMode, draft, feedback } = note;
   const [controls, setControls] = useState<ProcedureControlState>(createControlState);
-  const [errors, setErrors] = useState<Partial<Record<FieldValidationError["field"], string>>>({});
+  const [validationErrors, setValidationErrors] = useState<FieldValidationError[]>([]);
+  const errors = Object.fromEntries(validationErrors.map(({ field, message }) => [field, message]));
+  const [sideChanged, setSideChanged] = useState(false);
+
+  useEffect(() => {
+    if (!validationErrors.length) return;
+    document.querySelector<HTMLElement>('main fieldset[aria-invalid="true"] input, main :is(input,select,textarea)[aria-invalid="true"]')?.focus();
+  }, [validationErrors]);
   const { theme, toggleTheme } = useEstateTheme();
 
   const editAnswers = (edit: AnswerEdit) => setNote((previous) => applyAnswerEdit(previous, edit));
@@ -70,11 +80,28 @@ export default function App({ initialInput, initialOutputMode = "full", initialS
     if (values?.procedureId === procedureId) return;
     editAnswers({ kind: "procedure", input: createProcedureInput(procedureId) });
     setControls(createControlState());
-    setErrors({});
+    setValidationErrors([]);
+    setSideChanged(false);
     setFurthestStageIndex(0);
   };
 
   const updateValue = (field: string, value: string | boolean, clearFields: ClearTarget[] = []) => {
+    if (values && isVascular(values) && typeof value === "string") {
+      if (field === "side" && values.side && values.side !== value) {
+        if (hasVascularDetails(values) && !window.confirm("Change side and clear site, operative and completion details?")) return;
+        editAnswers({ kind: "vascular-side", input: changeVascularSide(values, value) });
+        setSideChanged(true);
+        setCurrentStage("Core details");
+        setFurthestStageIndex(stageIndex("Core details"));
+        setControls(createControlState());
+        setValidationErrors([]);
+        return;
+      }
+      editAnswers({ kind: "input", update: (previous) => previous && isVascular(previous)
+        ? updateVascularValue(previous, field, value)
+        : previous });
+      return;
+    }
     const clearCustomDrain = field === "drainStatus" && value !== "yes" && controls.drainLocationChoice === "Custom / other";
     editAnswers({ kind: "input", update: (previous) => {
       if (!previous) return previous;
@@ -122,24 +149,44 @@ export default function App({ initialInput, initialOutputMode = "full", initialS
     updateValue("drainLocation", value);
   };
 
-  const validateCoreDetails = () => {
+  const changeSites = (sites: AmputationSite[]) => {
+    editAnswers({ kind: "input", update: (previous) => previous?.procedureId === "toe-ray-amputation"
+      ? { ...previous, sites }
+      : previous });
+    setValidationErrors([]);
+  };
+
+  // Never skip a required field by jumping ahead through an already visited step.
+  const validateThrough = (target: WorkflowStage, generating = false) => {
     if (!values) return false;
-    const result = validateProcedureInput(values);
-    const coreErrors = result.errors.filter((error) => error.field !== "implantsUsed");
-    setErrors(Object.fromEntries(coreErrors.map((error) => [error.field, error.message])));
-    return coreErrors.length === 0;
+    const { errors } = validateProcedureInput(values);
+    const core = errors.filter(({ field }) => field !== "implantsUsed" && field !== "sites");
+    if (core.length && stageIndex(target) > stageIndex("Core details")) {
+      setValidationErrors(core);
+      setCurrentStage("Core details");
+      return false;
+    }
+    if (errors.length && (generating || (isVascular(values) && stageIndex(target) > stageIndex("Operative details")))) {
+      setValidationErrors(errors);
+      setCurrentStage("Operative details");
+      return false;
+    }
+    setValidationErrors([]);
+    return true;
   };
 
   const moveToStage = (stage: WorkflowStage) => {
-    if (stageIndex(stage) <= furthestStageIndex) setCurrentStage(stage);
+    if (stageIndex(stage) > furthestStageIndex) return;
+    if (values && isVascular(values) && stageIndex(stage) > stageIndex(currentStage) && !validateThrough(stage)) return;
+    setCurrentStage(stage);
   };
 
   const moveNext = () => {
     const currentIndex = stageIndex(currentStage);
-    if (currentStage === "Procedure" && !values) return;
-    if (currentStage === "Core details" && !validateCoreDetails()) return;
+    if (!values) return;
     const nextStage = WORKFLOW_STAGES[currentIndex + 1];
     if (!nextStage) return;
+    if ((currentStage === "Core details" || isVascular(values)) && !validateThrough(nextStage)) return;
     setFurthestStageIndex((previous) => Math.max(previous, currentIndex + 1));
     setCurrentStage(nextStage);
   };
@@ -151,12 +198,7 @@ export default function App({ initialInput, initialOutputMode = "full", initialS
 
   const generateDraft = () => {
     if (!values) return;
-    const validation = validateProcedureInput(values);
-    setErrors(Object.fromEntries(validation.errors.map((error) => [error.field, error.message])));
-    if (!validation.valid) {
-      setCurrentStage(validation.errors.some((error) => error.field === "implantsUsed") ? "Operative details" : "Core details");
-      return;
-    }
+    if (!validateThrough("Review and copy", true)) return;
     setNote((previous) => ({
       ...previous,
       draft: {
@@ -195,25 +237,25 @@ export default function App({ initialInput, initialOutputMode = "full", initialS
   };
 
   const addImplant = () => {
-    editAnswers({ kind: "input", update: (previous) => previous && "implants" in previous
+    editAnswers({ kind: "input", update: (previous) => previous && isOrthopaedic(previous)
       ? { ...previous, implants: [...previous.implants, createImplantRecord()] }
       : previous });
   };
 
   const removeImplant = (id: string) => {
-    editAnswers({ kind: "input", update: (previous) => previous && "implants" in previous
+    editAnswers({ kind: "input", update: (previous) => previous && isOrthopaedic(previous)
       ? { ...previous, implants: previous.implants.filter((implant) => implant.id !== id) }
       : previous });
   };
 
   const changeImplant = (id: string, changes: Partial<Omit<ImplantRecord, "id">>) => {
-    editAnswers({ kind: "input", update: (previous) => previous && "implants" in previous
+    editAnswers({ kind: "input", update: (previous) => previous && isOrthopaedic(previous)
       ? { ...previous, implants: updateImplantRecord(previous.implants, id, changes) }
       : previous });
   };
 
   const moveImplant = (id: string, direction: "up" | "down") => {
-    editAnswers({ kind: "input", update: (previous) => previous && "implants" in previous
+    editAnswers({ kind: "input", update: (previous) => previous && isOrthopaedic(previous)
       ? { ...previous, implants: moveImplantRecord(previous.implants, id, direction) }
       : previous });
   };
@@ -239,8 +281,34 @@ export default function App({ initialInput, initialOutputMode = "full", initialS
         <div className="mt-6">
           <section className="min-w-0" aria-live="polite">
             {currentStage === "Procedure" && <ProcedurePicker selected={values?.procedureId ?? null} search={procedureSearch} onSearchChange={setProcedureSearch} onSelect={selectProcedure} />}
-            {currentStage === "Core details" && values && <CoreDetails values={values} errors={errors} onValueChange={updateValue} onAddTeamMember={() => editAnswers({ kind: "input", update: (previous) => previous ? { ...previous, additionalTeamMembers: [...previous.additionalTeamMembers, createTeamMember()] } : previous })} onRemoveTeamMember={(index) => editAnswers({ kind: "input", update: (previous) => previous ? { ...previous, additionalTeamMembers: previous.additionalTeamMembers.filter((_, memberIndex) => memberIndex !== index) } : previous })} onTeamMemberChange={changeTeamMember} />}
-            {currentStage === "Operative details" && values && <ProcedureOperativeDetails values={values} controls={controls} errors={errors} onValueChange={updateValue} onCustomChoiceChange={updateCustomChoice} onCustomValueChange={updateCustomValue} onAddImplant={addImplant} onRemoveImplant={removeImplant} onMoveImplant={moveImplant} onImplantChange={changeImplant} />}
+            {currentStage === "Core details" && values && (
+              <>
+                {sideChanged && <p role="status" className="mb-4 font-medium">Recheck the side in the indication, diagnosis and findings.</p>}
+                <CoreDetails
+                  values={values}
+                  errors={errors}
+                  onValueChange={updateValue}
+                  onAddTeamMember={() => {
+                    const member = createTeamMember(isVascular(values) ? "" : "Assistant");
+                    editAnswers({ kind: "input", update: (previous) => previous
+                      ? { ...previous, additionalTeamMembers: [...previous.additionalTeamMembers, member] }
+                      : previous });
+                  }}
+                  onRemoveTeamMember={(index) => editAnswers({ kind: "input", update: (previous) => previous
+                    ? { ...previous, additionalTeamMembers: previous.additionalTeamMembers.filter((_, memberIndex) => memberIndex !== index) }
+                    : previous })}
+                  onTeamMemberChange={changeTeamMember}
+                />
+              </>
+            )}
+            {currentStage === "Operative details" && values && (
+              <ProcedureOperativeDetails
+                values={values} controls={controls} errors={errors} onValueChange={updateValue}
+                siteErrors={validationErrors.filter(({ field }) => field === "sites")} onSitesChange={changeSites}
+                onCustomChoiceChange={updateCustomChoice} onCustomValueChange={updateCustomValue}
+                onAddImplant={addImplant} onRemoveImplant={removeImplant} onMoveImplant={moveImplant} onImplantChange={changeImplant}
+              />
+            )}
             {currentStage === "Completion" && values && <CompletionDetails values={values} controls={controls} onValueChange={updateValue} onDrainChoiceChange={updateDrainChoice} onDrainCustomValueChange={updateDrainCustom} />}
             {isReviewStage && values && (
               <section aria-labelledby="review-heading" className="space-y-5">

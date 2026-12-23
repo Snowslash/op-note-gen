@@ -29,6 +29,21 @@ describe("automated accessibility acceptance", () => {
     await expectNoStructuralViolations();
   });
 
+  it("passes axe with repeated vascular sites and conditional completion fields", async () => {
+    const input = createProcedureInput("toe-ray-amputation");
+    if (input.procedureId !== "toe-ray-amputation") throw new Error("Expected toe/ray input");
+    Object.assign(input, { side: "Left", indication: "Synthetic", findings: "Synthetic", woundState: "Partially closed", drainStatus: "yes" });
+    input.sites = [
+      { id: "test", digit: "1st", kind: "toe", level: "Joint" },
+      { id: "test", digit: "2nd", kind: "ray", level: "Bone" },
+    ];
+    render(<App initialInput={input} initialStage="Operative details" />);
+    await expectNoStructuralViolations();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByLabelText("Open wound management")).toBeVisible();
+    await expectNoStructuralViolations();
+  });
+
   it("passes axe with two accessible repeatable implant rows", async () => {
     const input = createProcedureInput("dynamic-hip-screw");
     if (!("implants" in input)) {

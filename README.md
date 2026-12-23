@@ -1,6 +1,6 @@
 # Operation Note Generator
 
-Browser-only operation-note drafting for common emergency general-surgery procedures, with a clinically reviewed trauma-and-orthopaedics expansion in the deployed v2 release.
+Browser-only operation-note drafting for general surgery, trauma and orthopaedics, and vascular surgery.
 
 The tool turns structured fields into a plain-text draft operation note. It does not use AI, call a backend, upload form contents, store clinical text or make clinical decisions.
 
@@ -35,6 +35,12 @@ The deployed T&O expansion adds:
 All five T&O procedures completed form/data and synthetic generated-text clinical review before production deployment on 21 July 2026. Deployment status is verified separately from source presence.
 
 Each listed procedure supports a full operation note, postoperative-plan-only output and ward handover summary.
+
+### Vascular surgery
+
+The seven vascular templates cover toe or ray amputation (one or more digits on the same foot), transmetatarsal, below-knee, through-knee and above-knee amputation, carotid endarterectomy and common femoral endarterectomy. All three output modes preserve side and site identity. The common femoral template records extension into the profunda femoris and superficial femoral artery independently.
+
+Open `/app/` and search for `vascular`. The shared rules and all seven templates completed form/data and synthetic generated-text review on 23 December 2026. See [the clinical contract and sign-off matrix](SPEC_VASCULAR.md#9-review-cases-and-sign-off) and `tests/fixtures/vascular/cases.json` for the literal cases, outputs and separate advisories.
 
 ## How to use it
 
@@ -163,8 +169,8 @@ template with project-specific copy in `project.ts`. Keep the template copies
 identical to the [canonical project-page source](https://github.com/Snowslash/sangeev-me/tree/main/project-pages); the estate UI dependency
 continues to own shared chrome and tokens, not this page body. The initial HTML
 keeps the introduction, safety boundaries and real destinations available without
-JavaScript. The application source and estate archive pin are unchanged; the
-separately authorised dependency-security refresh is recorded below.
+JavaScript. The estate archive pin is unchanged. The October landing release and its
+dependency-security refresh are recorded below.
 
 Using Node 22.23+ within Node 22, install from the lockfile with `npm ci`, then run:
 

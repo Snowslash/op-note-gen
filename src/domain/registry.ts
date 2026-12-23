@@ -1,4 +1,4 @@
-import type { OutputMode, ProcedureDefinition, ProcedureId } from "./types.ts";
+import type { OrthopaedicProcedureInput, OutputMode, ProcedureDefinition, ProcedureId, ProcedureInput, VascularProcedureInput } from "./types.ts";
 
 const OUTPUT_MODES: readonly OutputMode[] = ["full", "postOp", "handover"];
 
@@ -111,4 +111,75 @@ export const PROCEDURE_DEFINITIONS: Readonly<Record<ProcedureId, ProcedureDefini
     completionProfile: "orthopaedics",
     supportedOutputModes: OUTPUT_MODES,
   },
+  "toe-ray-amputation": {
+    id: "toe-ray-amputation",
+    label: "Toe or ray amputation",
+    specialty: "vascular-surgery",
+    category: "Lower limb amputation",
+    keywords: ["vascular surgery", "toe", "digit", "hallux", "great toe", "ray", "metatarsal", "minor amputation"],
+    completionProfile: "vascular",
+    supportedOutputModes: OUTPUT_MODES,
+  },
+  "transmetatarsal-amputation": {
+    id: "transmetatarsal-amputation",
+    label: "Transmetatarsal amputation",
+    specialty: "vascular-surgery",
+    category: "Lower limb amputation",
+    keywords: ["vascular surgery", "TMA", "forefoot", "metatarsal", "minor amputation"],
+    completionProfile: "vascular",
+    supportedOutputModes: OUTPUT_MODES,
+  },
+  "below-knee-amputation": {
+    id: "below-knee-amputation",
+    label: "Below-knee amputation",
+    specialty: "vascular-surgery",
+    category: "Lower limb amputation",
+    keywords: ["vascular surgery", "BKA", "below knee", "transtibial", "major amputation"],
+    completionProfile: "vascular",
+    supportedOutputModes: OUTPUT_MODES,
+  },
+  "through-knee-amputation": {
+    id: "through-knee-amputation",
+    label: "Through-knee amputation",
+    specialty: "vascular-surgery",
+    category: "Lower limb amputation",
+    keywords: ["vascular surgery", "through knee", "knee disarticulation", "major amputation"],
+    completionProfile: "vascular",
+    supportedOutputModes: OUTPUT_MODES,
+  },
+  "above-knee-amputation": {
+    id: "above-knee-amputation",
+    label: "Above-knee amputation",
+    specialty: "vascular-surgery",
+    category: "Lower limb amputation",
+    keywords: ["vascular surgery", "AKA", "above knee", "transfemoral", "major amputation"],
+    completionProfile: "vascular",
+    supportedOutputModes: OUTPUT_MODES,
+  },
+  "carotid-endarterectomy": {
+    id: "carotid-endarterectomy",
+    label: "Carotid endarterectomy",
+    specialty: "vascular-surgery",
+    category: "Endarterectomy",
+    keywords: ["vascular surgery", "CEA", "carotid", "endarterectomy"],
+    completionProfile: "vascular",
+    supportedOutputModes: OUTPUT_MODES,
+  },
+  "common-femoral-endarterectomy": {
+    id: "common-femoral-endarterectomy",
+    label: "Common femoral endarterectomy",
+    specialty: "vascular-surgery",
+    category: "Endarterectomy",
+    keywords: ["vascular surgery", "CFA", "CFE", "CFEA", "femoral", "endarterectomy", "femoral bifurcation"],
+    completionProfile: "vascular",
+    supportedOutputModes: OUTPUT_MODES,
+  },
 };
+
+export function isVascular(values: ProcedureInput): values is VascularProcedureInput {
+  return PROCEDURE_DEFINITIONS[values.procedureId].completionProfile === "vascular";
+}
+
+export function isOrthopaedic(values: ProcedureInput): values is OrthopaedicProcedureInput {
+  return PROCEDURE_DEFINITIONS[values.procedureId].completionProfile === "orthopaedics";
+}

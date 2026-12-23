@@ -1,4 +1,5 @@
 import type { ProcedureId, ProcedureInput } from "../domain";
+import { vascularDefinitions } from "../domain/procedures/vascular";
 
 type InputFor<Id extends ProcedureId> = Extract<ProcedureInput, { procedureId: Id }>;
 type FieldOfType<Id extends ProcedureId, Value> = Id extends ProcedureId ? {
@@ -66,6 +67,34 @@ const YES_NO_NOT_APPLICABLE = ["yes", "no", "not applicable"] as const;
 const ENTRY_TECHNIQUES = ["Hasson", "Veress", "Optical entry"] as const;
 
 export const PROCEDURE_FORM_DEFINITIONS: { [Id in ProcedureId]: ProcedureFormDefinition<Id> } = {
+  "toe-ray-amputation": {
+    hint: "Record what was removed and the wound as it was left. Enter any further procedure in the plan only if planned.",
+    fields: vascularDefinitions["toe-ray-amputation"].operative,
+  },
+  "transmetatarsal-amputation": {
+    hint: "Record what was removed and the wound as it was left. Enter any further procedure in the plan only if planned.",
+    fields: vascularDefinitions["transmetatarsal-amputation"].operative,
+  },
+  "below-knee-amputation": {
+    hint: "Record what was removed and the wound as it was left. Enter any further procedure in the plan only if planned.",
+    fields: vascularDefinitions["below-knee-amputation"].operative,
+  },
+  "through-knee-amputation": {
+    hint: "Record what was removed and the wound as it was left. Enter any further procedure in the plan only if planned.",
+    fields: vascularDefinitions["through-knee-amputation"].operative,
+  },
+  "above-knee-amputation": {
+    hint: "Record what was removed and the wound as it was left. Enter any further procedure in the plan only if planned.",
+    fields: vascularDefinitions["above-knee-amputation"].operative,
+  },
+  "carotid-endarterectomy": {
+    hint: "Separate intraoperative cerebral monitoring from neurological findings at completion and the postoperative monitoring plan.",
+    fields: vascularDefinitions["carotid-endarterectomy"].operative,
+  },
+  "common-femoral-endarterectomy": {
+    hint: "Record where endarterectomy extended, not which arteries were exposed, clamped or included in the patch.",
+    fields: [...vascularDefinitions["common-femoral-endarterectomy"].extent, ...vascularDefinitions["common-femoral-endarterectomy"].operative],
+  },
   "lap-appendicectomy": {
     hint: "Appendicectomy-specific operative fields. Unanswered structured fields remain not specified in the draft.",
     fields: [

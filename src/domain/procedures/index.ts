@@ -10,9 +10,11 @@ import { buildHipHemiarthroplastyOperationText, getHipHemiarthroplastyWarnings }
 import { buildIncisionAndDrainageOperationText, getIncisionAndDrainageWarnings } from "./incision-and-drainage.ts";
 import { buildOpenInguinalHerniaRepairOperationText, getOpenInguinalHerniaRepairWarnings } from "./open-inguinal-hernia-repair.ts";
 import { buildOpenUmbilicalHerniaRepairOperationText, getOpenUmbilicalHerniaRepairWarnings } from "./open-umbilical-hernia-repair.ts";
-import type { ProcedureInput } from "../types.ts";
+import type { ProcedureInput, VascularProcedureInput } from "../types.ts";
 
-export function buildOperationText(values: ProcedureInput): string {
+type NonVascularInput = Exclude<ProcedureInput, VascularProcedureInput>;
+
+export function buildOperationText(values: NonVascularInput): string {
   switch (values.procedureId) {
     case "lap-appendicectomy":
       return buildAppendicectomyOperationText(values);
@@ -41,7 +43,7 @@ export function buildOperationText(values: ProcedureInput): string {
   }
 }
 
-export function getProcedureSpecificWarnings(values: ProcedureInput): string[] {
+export function getProcedureSpecificWarnings(values: NonVascularInput): string[] {
   switch (values.procedureId) {
     case "lap-appendicectomy":
       return getAppendicectomyWarnings(values);

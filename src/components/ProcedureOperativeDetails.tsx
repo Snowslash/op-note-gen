@@ -1,4 +1,6 @@
-import type { FieldValidationError, ImplantRecord, ProcedureInput } from "../domain";
+import { AmputationSites } from "./AmputationSites";
+import { isOrthopaedic, isVascular } from "../domain";
+import type { AmputationSite, FieldValidationError, ImplantRecord, ProcedureInput } from "../domain";
 import type { ProcedureControlState } from "../app/procedure-state";
 import { PROCEDURE_FORM_DEFINITIONS, type ClearTarget, type ProcedureFieldDefinition, type SelectCustomFieldDefinition } from "../app/procedure-form-definitions";
 import { ImplantRows } from "./ImplantRows";
@@ -14,6 +16,8 @@ interface ProcedureOperativeDetailsProps {
   onValueChange: (field: string, value: string | boolean, clearFields?: ClearTarget[]) => void;
   onCustomChoiceChange: (field: string, choice: string, options: readonly string[]) => void;
   onCustomValueChange: (field: string, value: string) => void;
+  siteErrors?: FieldValidationError[];
+  onSitesChange?: (sites: AmputationSite[]) => void;
   onAddImplant?: () => void;
   onRemoveImplant?: (id: string) => void;
   onMoveImplant?: (id: string, direction: "up" | "down") => void;
@@ -27,6 +31,8 @@ export function ProcedureOperativeDetails({
   onValueChange,
   onCustomChoiceChange,
   onCustomValueChange,
+  siteErrors = [],
+  onSitesChange,
   onAddImplant,
   onRemoveImplant,
   onMoveImplant,
@@ -35,7 +41,7 @@ export function ProcedureOperativeDetails({
   const definition = PROCEDURE_FORM_DEFINITIONS[values.procedureId];
   const record = values as unknown as Record<string, unknown>;
   const isAnkleOrif = values.procedureId === "ankle-orif";
-  const isOrthopaedic = "implants" in values;
+  const vascular = isVascular(values);
 
   return (
     <section aria-labelledby="operative-details-heading" className="space-y-5">
@@ -43,10 +49,14 @@ export function ProcedureOperativeDetails({
         <h2 id="operative-details-heading" className="font-serif text-2xl">{isAnkleOrif ? "Ankle ORIF details" : "Operative details"}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{definition.hint}</p>
       </div>
+      {values.procedureId === "toe-ray-amputation" && onSitesChange && (
+        <AmputationSites sites={values.sites} errors={siteErrors} onChange={onSitesChange} />
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         {definition.fields.map((field) => isVisible(field, record) ? (
           <ProcedureField
             key={field.field}
+            vascular={vascular}
             definition={field}
             procedureId={values.procedureId}
             value={scalarValue(record[field.field])}
@@ -57,7 +67,7 @@ export function ProcedureOperativeDetails({
             onCustomValueChange={onCustomValueChange}
           />
         ) : null)}
-        {isOrthopaedic && values.implantsUsed === "yes" && onAddImplant && onRemoveImplant && onMoveImplant && onImplantChange && (
+        {isOrthopaedic(values) && values.implantsUsed === "yes" && onAddImplant && onRemoveImplant && onMoveImplant && onImplantChange && (
           <ImplantRows implants={values.implants} onAdd={onAddImplant} onRemove={onRemoveImplant} onMove={onMoveImplant} onChange={onImplantChange} />
         )}
       </div>
@@ -74,6 +84,7 @@ function isVisible(field: ProcedureFieldDefinition, values: Record<string, unkno
 }
 
 interface ProcedureFieldProps {
+  vascular: boolean;
   definition: ProcedureFieldDefinition;
   procedureId: string;
   value: string | boolean;
@@ -85,6 +96,7 @@ interface ProcedureFieldProps {
 }
 
 function ProcedureField({
+  vascular,
   definition,
   procedureId,
   value,
@@ -95,10 +107,17 @@ function ProcedureField({
   onCustomValueChange,
 }: ProcedureFieldProps) {
   const id = `${procedureId}-${definition.field}`;
-  const className = definition.wide ? "grid gap-1.5 text-sm font-medium sm:col-span-2" : "grid gap-1.5 text-sm font-medium";
+  const className = vascular ? "grid min-w-0 content-start gap-1.5 text-sm font-medium" : definition.wide ? "grid gap-1.5 text-sm font-medium sm:col-span-2" : "grid gap-1.5 text-sm font-medium";
 
   if (definition.kind === "textarea") {
-    return <label className={className} htmlFor={id}>{definition.label}<Textarea id={id} value={String(value)} onChange={(event) => onValueChange(definition.field, event.target.value)} /></label>;
+    const patchHelp = definition.field === "patchIdentifier";
+    return (
+      <div className={className}>
+        <label htmlFor={id}>{definition.label}</label>
+        <Textarea id={id} aria-describedby={patchHelp ? "patch-help" : undefined} value={String(value)} onChange={(event) => onValueChange(definition.field, event.target.value)} />
+        {patchHelp && <p id="patch-help" className="font-normal text-muted-foreground">Enter the material and available identifiers. If an identifier does not apply, say so. Verify against the theatre record.</p>}
+      </div>
+    );
   }
 
   if (definition.kind === "text") {
@@ -146,7 +165,7 @@ function ProcedureField({
       <label className={className} htmlFor={id}>
         {definition.label}
         <select
-          className="h-9 rounded-sm border border-input bg-card px-3 text-sm"
+          className="h-9 w-full min-w-0 rounded-sm border border-input bg-card px-3 text-sm"
           id={id}
           value={String(value)}
           onChange={(event) => {
@@ -154,7 +173,7 @@ function ProcedureField({
             onValueChange(definition.field, next, next === definition.clearRule?.unless ? undefined : definition.clearRule?.fields);
           }}
         >
-          <option value="">Select {definition.label.toLowerCase()}</option>
+          <option value="">{vascular ? "Select" : `Select ${definition.label.toLowerCase()}`}</option>
           {definition.options.map((option) => <option key={option} value={option}>{displayOption(option)}</option>)}
         </select>
       </label>

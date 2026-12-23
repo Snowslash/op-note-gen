@@ -30,6 +30,13 @@ const operativeLandmark: Record<ProcedureId, string> = {
   "dynamic-hip-screw": "Guidewire and lag-screw placement",
   "cephalomedullary-nail": "Nail insertion details",
   "distal-radius-orif": "Surgical approach",
+  "toe-ray-amputation": "Digital dissection / tendon and vessel management",
+  "transmetatarsal-amputation": "Metatarsal division levels / contouring",
+  "below-knee-amputation": "Tibial division / shaping",
+  "through-knee-amputation": "Disarticulation details",
+  "above-knee-amputation": "Femoral division / shaping",
+  "carotid-endarterectomy": "Carotid endarterectomy technique",
+  "common-femoral-endarterectomy": "Arteriotomy / extent",
 };
 
 describe("all-procedure workflow parity", () => {
@@ -55,12 +62,13 @@ describe("all-procedure workflow parity", () => {
     if (procedure.specialty === "general-surgery") {
       fireEvent.click(screen.getByRole("button", { name: "General surgery" }));
     }
+    if (procedure.specialty === "vascular-surgery") fireEvent.click(screen.getByRole("button", { name: "Vascular surgery" }));
     fireEvent.click(screen.getByRole("button", { name: procedure.label }));
     expect(screen.getByRole("button", { name: procedure.label })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.change(screen.getByLabelText("Indication"), { target: { value: "Synthetic indication" } });
     fireEvent.change(screen.getByLabelText("Findings"), { target: { value: "Synthetic findings" } });
-    if (procedure.completionProfile === "orthopaedics") fireEvent.click(screen.getByLabelText("Right"));
+    if (procedure.completionProfile !== "general-surgery") fireEvent.click(screen.getByLabelText("Right"));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
 
     expect(screen.getByLabelText(operativeLandmark[procedure.id])).toBeVisible();

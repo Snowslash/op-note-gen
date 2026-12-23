@@ -1,9 +1,10 @@
 export { generateNote } from "./generation.ts";
-export { PROCEDURE_DEFINITIONS } from "./registry.ts";
+export { isOrthopaedic, isVascular, PROCEDURE_DEFINITIONS } from "./registry.ts";
 export { validateProcedureInput } from "./validation.ts";
 export { getAdvisoryWarnings } from "./warnings.ts";
 
 export type {
+  AmputationSite,
   AnkleOrifInput,
   AppendicectomyInput,
   CephalomedullaryNailInput,
@@ -30,4 +31,6 @@ export type {
   SurgicalSpecialty,
   TeamMember,
   ValidationResult,
+  VascularProcedureId,
+  VascularProcedureInput,
 } from "./types.ts";

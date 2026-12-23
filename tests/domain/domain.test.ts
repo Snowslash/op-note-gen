@@ -14,6 +14,7 @@ import { adaptLegacyFixtureInput, type LegacyFixtureInput } from "./v1-fixture-a
 import "./ankle-orif.test.ts";
 import "./hip-hemiarthroplasty.test.ts";
 import "./remaining-tno-procedures.test.ts";
+import "./vascular.test.ts";
 
 const require = createRequire(import.meta.url);
 const fixtures = require("../fixtures/v1/fixture-inputs.js") as FixtureCase[];
@@ -42,6 +43,13 @@ const procedureIds: ProcedureId[] = [
   "dynamic-hip-screw",
   "cephalomedullary-nail",
   "distal-radius-orif",
+  "toe-ray-amputation",
+  "transmetatarsal-amputation",
+  "below-knee-amputation",
+  "through-knee-amputation",
+  "above-knee-amputation",
+  "carotid-endarterectomy",
+  "common-femoral-endarterectomy",
 ];
 
 function fixtureFor<T extends ProcedureId>(procedureId: T): Extract<ProcedureInput, { procedureId: T }> {
@@ -75,7 +83,7 @@ describe("v1 output parity", () => {
 });
 
 describe("procedure registry", () => {
-  it("contains the seven parity-locked procedures plus the approved T&O slices", () => {
+  it("contains the parity-locked procedures, T&O and the vascular candidate", () => {
     assert.deepEqual(Object.keys(PROCEDURE_DEFINITIONS).sort(), [...procedureIds].sort());
 
     assert.equal(PROCEDURE_DEFINITIONS["lap-appendicectomy"].label, "Laparoscopic appendicectomy");
@@ -90,7 +98,8 @@ describe("procedure registry", () => {
       assert.deepEqual(definition.supportedOutputModes, ["full", "postOp", "handover"]);
       assert.ok(definition.category.trim());
       assert.ok(definition.keywords.length > 0);
-      assert.equal(definition.completionProfile, definition.specialty === "general-surgery" ? "general-surgery" : "orthopaedics");
+      const profiles = { "general-surgery": "general-surgery", "trauma-orthopaedics": "orthopaedics", "vascular-surgery": "vascular" };
+      assert.equal(definition.completionProfile, profiles[definition.specialty]);
     }
   });
 });

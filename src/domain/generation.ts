@@ -10,16 +10,19 @@ import {
   hasText,
 } from "./formatters.ts";
 import { buildOperationText } from "./procedures/index.ts";
-import { PROCEDURE_DEFINITIONS } from "./registry.ts";
+import { validateProcedureInput } from "./validation.ts";
+import { generateVascularNote } from "./procedures/vascular/output.ts";
+import { isOrthopaedic, isVascular, PROCEDURE_DEFINITIONS } from "./registry.ts";
 import type {
   CommonProcedureInput,
   ImplantRecord,
   OrthopaedicProcedureInput,
   OutputMode,
   ProcedureInput,
+  VascularProcedureInput,
 } from "./types.ts";
 
-type GeneralSurgeryInput = Exclude<ProcedureInput, OrthopaedicProcedureInput>;
+type GeneralSurgeryInput = Exclude<ProcedureInput, OrthopaedicProcedureInput | VascularProcedureInput>;
 
 function buildGeneralStructuredPostOperativePlan(values: CommonProcedureInput, postOperativeCareLabel: string): string[] {
   const lines: string[] = [];
@@ -275,7 +278,10 @@ function buildTnoHandoverOutput(values: OrthopaedicProcedureInput): string {
 }
 
 export function generateNote(values: ProcedureInput, mode: OutputMode = "full"): string {
-  if ("side" in values) {
+  if (isVascular(values)) {
+    return validateProcedureInput(values).valid ? generateVascularNote(values, mode) : "";
+  }
+  if (isOrthopaedic(values)) {
     if (mode === "postOp") return buildTnoPostOperativePlanOutput(values);
     if (mode === "handover") return buildTnoHandoverOutput(values);
     return buildTnoFullOutput(values);

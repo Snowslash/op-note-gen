@@ -7,6 +7,8 @@ const runtimeFiles = [
   "src/app/procedure-form-definitions.ts",
   "src/components/CoreDetails.tsx",
   "src/components/ImplantRows.tsx",
+  "src/components/AmputationSites.tsx",
+  "src/components/VascularCompletionDetails.tsx",
   "src/components/ProcedureOperativeDetails.tsx",
   "src/components/CompletionDetails.tsx",
   "src/components/GeneratedNote.tsx",

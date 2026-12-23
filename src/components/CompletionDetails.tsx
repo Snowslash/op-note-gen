@@ -1,4 +1,6 @@
 import type { CommonProcedureInput, OrthopaedicProcedureInput, ProcedureInput } from "../domain";
+import { isOrthopaedic, isVascular } from "../domain";
+import { VascularCompletionDetails } from "./VascularCompletionDetails";
 import type { ProcedureControlState } from "../app/procedure-state";
 import { Input } from "./ui/input";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
@@ -15,7 +17,10 @@ interface CompletionDetailsProps {
 const STANDARD_DRAIN_LOCATIONS = ["Pelvis", "Right iliac fossa", "Right paracolic gutter", "Left paracolic gutter", "Morrison's pouch"];
 
 export function CompletionDetails(props: CompletionDetailsProps) {
-  if ("caseClassification" in props.values) {
+  if (isVascular(props.values)) {
+    return <VascularCompletionDetails values={props.values} onValueChange={props.onValueChange} />;
+  }
+  if (isOrthopaedic(props.values)) {
     return <OrthopaedicCompletionDetails values={props.values} onValueChange={props.onValueChange} />;
   }
   return <GeneralSurgeryCompletionDetails {...props} values={props.values} />;

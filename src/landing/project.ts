@@ -5,7 +5,7 @@ export const project: ProjectPageData = {
   key: "opnotes",
   name: "Operation Note Generator",
   tagline: "Plain-text operation note drafts",
-  description: "Pick a procedure, fill in a few fields, and get a plain-text operation note to check and copy. Covers general surgery and trauma and orthopaedics.",
+  description: "Pick a procedure, fill in a few fields, and get a plain-text operation note to check and copy. Covers general surgery, trauma and orthopaedics, and vascular surgery.",
   why: "I made it because I was tired of typing out the same structure after common operations.",
   actions: [{ label: "Open the generator", href: "./app/" }],
   sourceHref: "https://github.com/Snowslash/op-note-gen",
@@ -25,7 +25,7 @@ export const project: ProjectPageData = {
     },
   ],
   capabilities: [
-    ["Draft twelve procedures", "Seven general surgery operations and five trauma and orthopaedics ones."],
+    ["Draft nineteen procedures", "Seven in general surgery, five in trauma and orthopaedics, and seven in vascular surgery."],
     ["Fill in only what matters", "The form changes to match the operation, so you’re not working through one long generic form."],
     ["Get three kinds of text", "A full operation note, a post-op plan or a short ward handover. The text is built from your answers, not rewritten by AI."],
     ["Check before you copy", "Copy only unlocks once you’ve made a fresh draft and confirmed you’ve read it."],

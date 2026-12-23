@@ -2,7 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import App from "../../src/app/App";
 import { PROCEDURE_FORM_DEFINITIONS } from "../../src/app/procedure-form-definitions";
 import { createProcedureInput } from "../../src/app/procedure-state";
-import { PROCEDURE_DEFINITIONS } from "../../src/domain";
+import { isVascular, PROCEDURE_DEFINITIONS } from "../../src/domain";
+import { vascularDefinitions } from "../../src/domain/procedures/vascular";
 
 const procedures = Object.values(PROCEDURE_DEFINITIONS);
 
@@ -10,12 +11,18 @@ describe("per-procedure form definitions", () => {
   it.each(procedures)("$id targets real blank scalar answers, visibility dependencies and reset values", ({ id, specialty }) => {
     const input = createProcedureInput(id);
     const record = input as unknown as Record<string, unknown>;
-    const fields = PROCEDURE_FORM_DEFINITIONS[id].fields;
+    // Vascular procedures also have procedure-specific controls at Completion.
+    const vascular = isVascular(input) ? vascularDefinitions[input.procedureId] : null;
+    const fields = [
+      ...PROCEDURE_FORM_DEFINITIONS[id].fields,
+      ...(vascular?.completion ?? []),
+      ...(vascular?.plan ?? []),
+    ];
     expect(new Set(fields.map((field) => field.field)).size).toBe(fields.length);
     for (const field of fields) {
       expect(Object.hasOwn(record, field.field)).toBe(true);
       expect(record[field.field]).toBe(field.kind === "checkbox" ? false : "");
-      if (field.showWhen) {
+      if ("showWhen" in field && field.showWhen) {
         expect(Object.hasOwn(record, field.showWhen.field)).toBe(true);
         expect(typeof record[field.showWhen.field]).toBe(typeof field.showWhen.equals);
       }
@@ -29,7 +36,12 @@ describe("per-procedure form definitions", () => {
     }
     const sameSpecialtyInputs = procedures.filter((procedure) => procedure.specialty === specialty).map((procedure) => createProcedureInput(procedure.id));
     const specificKeys = Object.keys(input).filter((key) => !sameSpecialtyInputs.every((other) => Object.hasOwn(other, key)));
-    expect(specificKeys.filter((key) => !fields.some((field) => field.field === key))).toEqual([]);
+    const covered = new Set<string>(fields.map((field) => field.field));
+    if (input.procedureId === "toe-ray-amputation") {
+      expect(input.sites).toEqual([{ id: expect.any(String), digit: "", kind: "", level: "" }]);
+      covered.add("sites");
+    }
+    expect(specificKeys.filter((key) => !covered.has(key))).toEqual([]);
   });
 
   it("clears custom drain controls without discarding retained general-surgery hidden answers", () => {

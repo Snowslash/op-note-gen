@@ -79,7 +79,9 @@ describe("ankle ORIF v2 workflow", () => {
     expect(specialtyHeadings.map((heading) => heading.textContent)).toEqual([
       "Trauma and orthopaedics",
       "General surgery",
+      "Vascular surgery",
     ]);
+    expect(screen.getByRole("button", { name: "Vascular surgery" })).toHaveAttribute("aria-expanded", "false");
     const tnoTrigger = screen.getByRole("button", { name: "Trauma and orthopaedics" });
     const generalTrigger = screen.getByRole("button", { name: "General surgery" });
     expect(tnoTrigger).toHaveAttribute("aria-expanded", "true");
